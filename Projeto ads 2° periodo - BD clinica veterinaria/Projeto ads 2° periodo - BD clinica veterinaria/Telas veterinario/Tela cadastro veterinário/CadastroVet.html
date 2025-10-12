@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro veterinário</title>
+    <link rel="stylesheet" href="CadastroVet.css">
+    <link rel="stylesheet" href="../../navbar.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo-section">
+            <img src="../../logo.png" alt="PetSaúde Logo" class="logo">
+        </div>
+        
+        <!-- Botão do menu hambúrguer -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#parcerias" class="nav-link">Parcerias</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#servicos" class="nav-link">Serviços</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#sobre" class="nav-link">Sobre</a>
+                </li>
+                
+                 <!-- Auth dentro do menu mobile -->
+        <li class="nav-item mobile-auth">
+          <a href="../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="nav-link cadastre-link">Cadastre-se</a>
+        </li>
+        <li class="nav-item mobile-auth">
+          <a href="../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="nav-link login-link">Login</a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- Auth section para desktop -->
+    <div class="auth-section desktop-auth">
+      <a href="../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="cadastre-se">Cadastre-se</a>
+      <a href="../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="login-btn">Login</a>
+    </div>
+  </header>
+
+    <div class="cadastro-container">
+        <div class="cadastro-imagem">
+            <img src="iconvet.png" alt="Veterinário">
+        </div>
+
+        <div class="cadastro-form">
+            <h2>Cadastro veterinário</h2>
+            <form>
+                <div class="form-field">
+                    <input type="text" placeholder="Nome" required>
+                </div>
+
+                <div class="form-field">
+                    <input type="text" placeholder="Especialidade" required>
+                </div>
+
+                <div class="form-row-dois">
+                    <input type="tel" placeholder="Telefone" required>
+                    <input type="password" placeholder="Senha" required>
+                </div>
+
+                <div class="form-row-dois">
+                    <input type="text" placeholder="Login" required>
+                    <input type="text" placeholder="CRMV" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit">Cadastrar se</button>
+                    <button type="reset" class="btn-reset">Limpar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', function() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('click', function(event) {
+            const isClickInsideMenu = navMenu.contains(event.target);
+            const isClickOnToggle = menuToggle.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnToggle && navMenu.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

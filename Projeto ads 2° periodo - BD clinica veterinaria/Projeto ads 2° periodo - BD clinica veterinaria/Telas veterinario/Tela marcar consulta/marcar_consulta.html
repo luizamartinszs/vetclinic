@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcar consulta</title>
+    <link rel="stylesheet" href="marcar_consulta.css">
+    <link rel="stylesheet" href="../../navbar.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-section">
+            <img src="../../logo.png" alt="PetSaúde Logo" class="logo">
+        </div>
+        
+        <!-- Botão do menu hambúrguer -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#parcerias" class="nav-link">Parcerias</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#servicos" class="nav-link">Serviços</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#sobre" class="nav-link">Sobre</a>
+                </li>
+                
+                 <!-- Auth dentro do menu mobile -->
+        <li class="nav-item mobile-auth">
+          <a href="../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="nav-link cadastre-link">Cadastre-se</a>
+        </li>
+        <li class="nav-item mobile-auth">
+          <a href="../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="nav-link login-link">Login</a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- Auth section para desktop -->
+    <div class="auth-section desktop-auth">
+      <a href="../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="cadastre-se">Cadastre-se</a>
+      <a href="../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="login-btn">Login</a>
+    </div>
+  </header>
+
+     <!-- Barra escura -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span class="sistema-text">Marcar consulta  | | Clinica PetSaúde</span>
+        </div>
+        <div class="top-bar-right">
+            <button class="top-btn">Suporte</button>
+            <button class="top-btn">Sair</button>
+        </div>
+    </div>
+
+    <!-- Container principal -->
+    <div class="main-container">
+        <!-- Formulário de agendamento -->
+        <div class="form-container">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="animal">Animal:</label>
+                    <select id="animal" class="form-input">
+                        <option value="" disabled selected></option>
+                        <option value="Gato">Gato</option>
+                        <option value="Cachorro">Cachorro</option>
+                        <option value="Coelho">Coelho</option>
+                        <option value="Hamster">Hamster</option>
+                        <option value="Porquinho-da-índia">Porquinho-da-índia</option>
+                        <option value="Pássaro">Pássaro</option>
+                        <option value="Tartaruga">Tartaruga</option>
+                        <option value="Furão">Furão</option>
+                        <option value="Chinchila">Chinchila</option>
+                        <option value="Iguana">Iguana</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="veterinario">Veterinário:</label>
+                    <select id="veterinario" class="form-input">
+                        <option value="" disabled selected></option>
+                        <option value="Paloma">Paloma</option>
+                        <option value="Gleice">Gleice</option>
+                        <option value="Gerson">Gerson</option>
+                        <option value="Kauã">Kauã</option>
+                        <option value="Fernanda">Fernanda</option>
+                        <option value="Ricardo">Ricardo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="data">Data:</label>
+                    <input type="date" id="data" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="hora">Hora:</label>
+                    <select id="hora" class="form-input">
+                        <option value="" disabled selected></option>
+                        <option value="08:00">08:00</option>
+                        <option value="08:30">08:30</option>
+                        <option value="09:00">09:00</option>
+                        <option value="09:30">09:30</option>
+                        <option value="10:00">10:00</option>
+                        <option value="10:30">10:30</option>
+                        <option value="11:00">11:00</option>
+                        <option value="11:30">11:30</option>
+                        <option value="12:00">12:00</option>
+                        <option value="12:30">12:30</option>
+                        <option value="13:00">13:00</option>
+                        <option value="13:30">13:30</option>
+                        <option value="14:00">14:00</option>
+                        <option value="14:30">14:30</option>
+                        <option value="15:00">15:00</option>
+                        <option value="15:30">15:30</option>
+                        <option value="16:00">16:00</option>
+                        <option value="16:30">16:30</option>
+                        <option value="17:00">17:00</option>
+                        <option value="17:30">17:30</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row-center">
+                <div class="form-group-center">
+                    <label for="nomePet">Nome do pet:</label>
+                    <input type="text" id="nomePet" class="form-input-center" placeholder="">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela de consultas agendadas -->
+        <div class="table-container">
+            <table class="consultas-table">
+                <thead>
+                    <tr>
+                        <th class="col-icon"></th>
+                        <th class="col-data">Data da consulta</th>
+                        <th class="col-hora">Hora marcada</th>
+                        <th class="col-animal">Animal</th>
+                        <th class="col-nome">Nome</th>
+                        <th class="col-vet">Veterinário</th>
+                    </tr>
+                </thead>
+                <tbody id="consultasTableBody">
+                    <!-- As consultas serão adicionadas aqui dinamicamente -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Botão OK -->
+        <div class="button-container">
+            <button class="ok-btn" id="okBtn">
+                <span class="checkmark">✓</span> Ok
+            </button>
+        </div>
+    </div>
+
+     <script>
+        // Script para o menu hambúrguer
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', function() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', function(event) {
+            const isClickInsideMenu = navMenu.contains(event.target);
+            const isClickOnToggle = menuToggle.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnToggle && navMenu.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Carregar consultas do localStorage ao iniciar
+        let consultas = JSON.parse(localStorage.getItem('consultas')) || [];
+
+        // Renderizar consultas existentes
+        function renderizarConsultas() {
+            const consultasTableBody = document.getElementById('consultasTableBody');
+            consultasTableBody.innerHTML = '';
+            
+            consultas.forEach((consulta, index) => {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td><button class="delete-btn" onclick="deleteRow(${index})">></button></td>
+                    <td>${consulta.data}</td>
+                    <td>${consulta.hora}</td>
+                    <td>${consulta.animal}</td>
+                    <td>${consulta.nome}</td>
+                    <td>${consulta.veterinario}</td>
+                `;
+                consultasTableBody.appendChild(newRow);
+            });
+        }
+
+        // Verificar se já existe consulta no mesmo horário
+        function consultaJaExiste(data, hora) {
+            return consultas.some(consulta => 
+                consulta.data === data && consulta.hora === hora
+            );
+        }
+
+        // Renderizar consultas ao carregar a página
+        renderizarConsultas();
+
+        // Script para adicionar consultas
+        const okBtn = document.getElementById('okBtn');
+
+        okBtn.addEventListener('click', function() {
+            const animal = document.getElementById('animal').value;
+            const veterinario = document.getElementById('veterinario').value;
+            const data = document.getElementById('data').value;
+            const hora = document.getElementById('hora').value;
+            const nomePet = document.getElementById('nomePet').value;
+
+            // Validação de campos vazios
+            if (!animal || !veterinario || !data || !hora || !nomePet) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+
+            // Formatar data para dd/mm/yyyy
+            const dataFormatada = data.split('-').reverse().join('/');
+
+            // Verificar se já existe consulta neste horário
+            if (consultaJaExiste(dataFormatada, hora)) {
+                alert('Já existe uma consulta marcada para este horário! Por favor, escolha outro horário.');
+                return;
+            }
+
+            // Adicionar nova consulta
+            const novaConsulta = {
+                data: dataFormatada,
+                hora: hora,
+                animal: animal,
+                nome: nomePet,
+                veterinario: veterinario
+            };
+
+            consultas.push(novaConsulta);
+
+            // Salvar no localStorage
+            localStorage.setItem('consultas', JSON.stringify(consultas));
+
+            // Renderizar novamente
+            renderizarConsultas();
+
+            // Limpar formulário
+            document.getElementById('animal').value = '';
+            document.getElementById('veterinario').value = '';
+            document.getElementById('data').value = '';
+            document.getElementById('hora').value = '';
+            document.getElementById('nomePet').value = '';
+        });
+
+        // Função para deletar linha
+        function deleteRow(index) {
+            if (confirm('Deseja realmente excluir esta consulta?')) {
+                consultas.splice(index, 1);
+                localStorage.setItem('consultas', JSON.stringify(consultas));
+                renderizarConsultas();
+            }
+        }
+    </script>
+    
+</body>
+</html>

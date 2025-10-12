@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senha Inválida - PetSaude</title>
+    <link rel="stylesheet" href="senhainvalida.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <img src="logopata.png" alt="PetSaude Logo" class="logo">
+            <span class="brand-name">PetSaude</span>
+        </header>
+        
+        <div class="content">
+            <h1 class="title">Senha inválida!</h1>
+            
+            <div class="error-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#dc2626" stroke-width="4"/>
+                    <line x1="30" y1="30" x2="70" y2="70" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="70" y1="30" x2="30" y2="70" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            
+            <p class="message">Senha errada, tente novamente</p>
+            
+            <button class="btn-retry" onclick="window.history.back()">Tentar novamente</button>
+        </div>
+    </div>
+</body>
+</html>

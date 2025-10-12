@@ -1,0 +1,342 @@
+:root {
+    --cor-primaria: #0a6b0c; /* Verde do botão e pata */
+    --cor-secundaria: #333; /* Cor do texto principal */
+    --cor-fundo-header: #222; /* Fundo preto do cabeçalho */
+    --cor-fundo-pagina: #f5f5f5; /* Fundo bege claro da página */
+    --cor-borda-input: #ccc;
+    --cor-icon-input: #e0e0e0; /* Cinza do círculo de ícone */
+}
+
+/* Reset básico e tipografia */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Usando uma fonte sans-serif genérica que se parece com a imagem */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+body {
+    background-color: var(--cor-fundo-pagina);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin-top: 60px;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px; /* Levemente maior para o estilo da imagem */
+    padding: 20px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 2px; /* A imagem parece ter bordas muito pouco arredondadas */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    /* Fundo preto como na imagem */
+    background-color: var(--cor-fundo-header); 
+    padding: 15px 30px;
+}
+
+.logo {
+    display: inline-block;
+    color: white;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.logo .fa-paw, .logo 🐾 {
+    color: var(--cor-primaria); /* A pata é verde na imagem */
+    font-size: 1.1em;
+}
+
+.card-body {
+    padding: 40px; /* Mais espaçamento interno */
+}
+
+.title {
+    font-size: 1.9em;
+    font-weight: 600; /* Mais negrito */
+    color: var(--cor-secundaria);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 0.9em;
+    color: #555; /* Um cinza um pouco mais escuro */
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+.form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 25px; /* Mais espaço entre os grupos de formulário */
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9em;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+/* Estilização dos Inputs */
+.input-container {
+    position: relative;
+    border: 1px solid var(--cor-borda-input);
+    border-radius: 4px;
+    background-color: white; /* Garante fundo branco */
+}
+
+.input-container input {
+    width: 100%;
+    padding: 10px 12px;
+    padding-right: 40px; /* Espaço para o ícone */
+    border: none; /* Remove a borda padrão do input */
+    background-color: transparent;
+    font-size: 1em;
+    color: var(--cor-secundaria);
+}
+
+.input-container input::placeholder {
+    color: #999;
+}
+
+.input-container input:focus {
+    outline: none;
+    /* A borda será controlada pelo .input-container */
+}
+
+.input-container:focus-within {
+    border-color: var(--cor-primaria);
+}
+
+.input-icon {
+    /* O ícone de círculo cinza no canto direito */
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background-color: var(--cor-icon-input);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Estilização do Botão */
+.btn-confirmar {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px; /* Ajusta o espaçamento final */
+    transition: background-color 0.2s;
+}
+
+.btn-confirmar:hover {
+    background-color: #075c09; /* Tom ligeiramente mais escuro */
+}
+@media (max-width: 1023px) {
+    /* Ativar menu hambúrguer */
+    .menu-toggle {
+        display: flex;
+    }
+    
+    /* Esconder auth desktop */
+    .desktop-auth {
+        display: none;
+    }
+    
+    /* Mostrar auth mobile dentro do menu */
+    .mobile-auth {
+        display: flex;
+    }
+    
+    /* Menu lateral */
+    .nav-menu {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 300px;
+        height: calc(100vh - 60px);
+        background-color: white;
+        flex-direction: column;
+        padding: 0;
+        box-shadow: 2px 0 15px rgba(0,0,0,0.15);
+        transition: left 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-item {
+        width: 100%;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .nav-link {
+        width: 100%;
+        height: auto;
+        padding: 16px 25px;
+        justify-content: flex-start;
+        font-size: 15px;
+    }
+    
+    /* Estilos especiais para auth dentro do menu */
+    .mobile-auth {
+        margin-top: 10px;
+        border-bottom: none;
+    }
+    
+    .mobile-auth:first-of-type {
+        margin-top: 20px;
+        border-top: 2px solid #f0f0f0;
+        padding-top: 10px;
+    }
+    
+    .cadastre-link {
+        color: #066B13;
+        font-weight: 600;
+    }
+    
+    .login-link {
+        background-color: #066B13;
+        color: white;
+        margin: 10px 20px 20px 20px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 600;
+    }
+    
+    .login-link:hover {
+        background-color: #055010;
+    }
+    
+    .header {
+        padding: 0 15px;
+        height: 60px;
+    }
+    
+    .logo {
+        height: 40px;
+    }
+}
+
+/* Tablets em retrato e celulares grandes (481px - 767px) */
+@media (max-width: 767px) and (min-width: 481px) {
+    .header {
+        padding: 0 10px;
+    }
+    
+    .logo {
+        height: 38px;
+    }
+    
+    .nav-menu {
+        width: 280px;
+    }
+
+    .logo-pata h1 {
+        font-size: 38px;
+    }
+
+    .login-box {
+        padding: 35px 30px;
+    }
+}
+
+/* Celulares em retrato (361px - 480px) */
+@media (max-width: 480px) and (min-width: 361px) {
+    .header {
+        padding: 0 8px;
+    }
+    
+    .logo {
+        height: 35px;
+    }
+    
+    .nav-menu {
+        width: 260px;
+    }
+
+    .logo-pata h1 {
+        font-size: 36px;
+    }
+
+    .logo-pata img {
+        height: 45px;
+    }
+
+    .login-box {
+        padding: 30px 25px;
+    }
+
+    .login-container {
+        padding: 30px 15px;
+    }
+}
+
+/* Celulares muito pequenos (até 360px) */
+@media (max-width: 360px) {
+    .header {
+        padding: 0 6px;
+    }
+    
+    .logo {
+        height: 32px;
+    }
+    
+    .nav-menu {
+        width: 240px;
+    }
+    
+    .nav-link {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+
+    .logo-pata h1 {
+        font-size: 32px;
+    }
+
+    .logo-pata img {
+        height: 40px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .login-box {
+        padding: 25px 20px;
+    }
+
+    .user-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .user-icon img {
+        width: 60px;
+        height: 60px;
+    }
+}

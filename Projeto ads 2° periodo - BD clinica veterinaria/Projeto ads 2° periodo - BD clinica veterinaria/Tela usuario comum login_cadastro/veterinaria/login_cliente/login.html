@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Página de Login</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="../../../navbar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-section">
+            <img src="../../../logo.png" alt="PetSaúde Logo" class="logo">
+        </div>
+        
+        <!-- Botão do menu hambúrguer -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="../../../Tela inicial/petsaude v2/#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../../Tela inicial/petsaude v2/#parcerias" class="nav-link">Parcerias</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../../Tela inicial/petsaude v2/#servicos" class="nav-link">Serviços</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../../Tela inicial/petsaude v2/#sobre" class="nav-link">Sobre</a>
+                </li>
+                
+                 <!-- Auth dentro do menu mobile -->
+                <li class="nav-item mobile-auth">
+                    <a href="../../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="nav-link cadastre-link">Cadastre-se</a>
+                </li>
+                <li class="nav-item mobile-auth">
+                    <a href="../../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="nav-link login-link">Login</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Auth section para desktop -->
+        <div class="auth-section desktop-auth">
+            <a href="../../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="cadastre-se">Cadastre-se</a>
+            <a href="../../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="login-btn">Login</a>
+        </div>
+    </header>
+
+     <script>
+        // Script para o menu hambúrguer
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', function() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', function(event) {
+            const isClickInsideMenu = navMenu.contains(event.target);
+            const isClickOnToggle = menuToggle.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnToggle && navMenu.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+
+    
+    
+    <div class="container">
+        <div class="login-box">
+            <img src="./imagemdologin.png" alt="Veterinário examinando bezerro" class="background-img"> <h2>Ainda não possui conta?</h2>
+            <p>Cadastre-se já para promover melhor bem-estar para<br>o seu pet todos os dias!</p>
+            <a href="../cadastro_tutor/cadastro_tutor.html">
+                <button class="btn-signin">Cadastre-se</button>
+            </a>
+        </div> 
+        <div class="register-box">
+            <a href="../../../Tela inicial/petsaude v2/index.html" class="btn-home-inside">
+            <img src="https://cdn-icons-png.flaticon.com/512/45/45180.png" alt="Home">
+            Home
+        </a>
+            <h2>Entre com sua conta</h2>
+
+            <div id="msgError"></div>
+           
+            <div class="social-icons">
+                <span>○</span>
+                <span>○</span>
+                <span>○</span>
+            </div>
+            <p class="small-text">use seu email para cadastro:</p>
+            <form id="loginForm">
+                <input type="email" placeholder="Email" id="email" />
+                <input type="password" placeholder="Senha" id="senha" />
+                <div class="button-group">
+                    <button type="button" id="entrar">Entrar</button>
+                    <button type="button" class="btn-clear">Limpar</button>
+                </div>
+                <p class="forgot-password">
+                    Esqueceu a senha? <a href="../../../Tela senha invalida_redefinir_2FA/Redefinir senha/redefinir.html" target="_blank">clique aqui</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function limparCampos() {
+            document.getElementById('email').value = '';
+            document.getElementById('senha').value = '';
+        }
+
+        document.querySelector('.btn-clear').addEventListener('click', limparCampos);
+    </script>
+    <script src="./login.js"></script>
+</body>
+</html>

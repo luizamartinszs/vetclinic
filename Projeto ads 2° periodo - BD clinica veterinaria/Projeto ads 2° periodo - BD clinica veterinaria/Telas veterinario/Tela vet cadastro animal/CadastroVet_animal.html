@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Animal</title>
+    <link rel="stylesheet" href="CadastroVet_animal.css">
+    <link rel="stylesheet" href="../../navbar.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="logo-section">
+            <img src="logo.png" alt="PetSaúde Logo" class="logo">
+        </div>
+        
+        <!-- Botão do menu hambúrguer -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#parcerias" class="nav-link">Parcerias</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#servicos" class="nav-link">Serviços</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#sobre" class="nav-link">Sobre</a>
+                </li>
+                
+                 <!-- Auth dentro do menu mobile -->
+        <li class="nav-item mobile-auth">
+          <a href="../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="nav-link cadastre-link">Cadastre-se</a>
+        </li>
+        <li class="nav-item mobile-auth">
+          <a href="../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="nav-link login-link">Login</a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- Auth section para desktop -->
+    <div class="auth-section desktop-auth">
+      <a href="../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="cadastre-se">Cadastre-se</a>
+      <a href="../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="login-btn">Login</a>
+    </div>
+  </header>
+
+    <!-- Barra escura -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span class="sistema-text">Cadastrar animais | | Clínica PetSaúde</span>
+        </div>
+        <div class="top-bar-right">
+            <button class="top-btn">Suporte</button>
+            <button class="top-btn">Sair</button>
+        </div>
+    </div>
+
+    <!-- FORMULÁRIO DE CADASTRO -->
+    <div class="main-content">
+        <form class="cadastro-form">
+            <div class="form-container">
+                <!-- Coluna Esquerda - Campos do Formulário -->
+                <div class="form-left">
+                    <!-- Linha 1: Nome do animal e Nome do tutor -->
+                    <div class="form-row row-2">
+                        <div class="form-group">
+                            <label for="nomeAnimal">Nome do animal</label>
+                            <input type="text" id="nomeAnimal" name="nomeAnimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="nomeTutor">Nome do tutor</label>
+                            <input type="text" id="nomeTutor" name="nomeTutor">
+                        </div>
+                    </div>
+
+                    <!-- Linha 2: Data Nasc, Idade e Cor/Pelagem -->
+                    <div class="form-row row-4">
+                        <div class="form-group">
+                            <label for="dataNasc">Data Nasc:</label>
+                            <input type="date" id="dataNasc" name="dataNasc">
+                        </div>
+                        <div class="form-group">
+                            <label for="idade">Idade:</label>
+                            <input type="text" id="idade" name="idade">
+                        </div>
+                        <div class="form-group">
+                            <label for="corPelagem">Cor/Pelagem:</label>
+                            <input type="text" id="corPelagem" name="corPelagem">
+                        </div>
+                    </div>
+
+                    <!-- Linha 3: Raça/Nome Comum e Sexo -->
+                    <div class="form-row row-2">
+                        <div class="form-group">
+                            <label for="raca">Raça / Nome Comum</label>
+                            <select id="raca" name="raca">
+                                <option value=""></option>
+                                <option value="srd">SRD (Sem Raça Definida)</option>
+                                <option value="labrador">Labrador</option>
+                                <option value="golden">Golden Retriever</option>
+                                <option value="bulldog">Bulldog</option>
+                                <option value="pastor">Pastor Alemão</option>
+                                <option value="poodle">Poodle</option>
+                                <option value="beagle">Beagle</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sexo">Sexo</label>
+                            <select id="sexo" name="sexo">
+                                <option value=""></option>
+                                <option value="macho">Macho</option>
+                                <option value="femea">Fêmea</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Linha 4: Porte e Espécie -->
+                    <div class="form-row row-2">
+                        <div class="form-group porte-group">
+                            <label>Porte</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="porte" value="pequeno">
+                                    Pequeno
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="porte" value="medio">
+                                    Médio
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="porte" value="grande">
+                                    Grande
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="porte" value="gigante">
+                                    Gigante
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="especie">Espécie</label>
+                            <select id="especie" name="especie">
+                                <option value=""></option>
+                                <option value="canino">Canino</option>
+                                <option value="felino">Felino</option>
+                                <option value="ave">Ave</option>
+                                <option value="roedor">Roedor</option>
+                                <option value="reptil">Réptil</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Linha 5: Observações -->
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="observacoes">Observações</label>
+                            <textarea id="observacoes" name="observacoes"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita - Foto -->
+                <div class="form-right">
+                    <div class="foto-container">
+                        <label>Foto:</label>
+                        <div class="foto-upload" id="fotoUpload">
+                            <img id="previewFoto" alt="Preview">
+                            <div class="foto-placeholder" id="placeholderFoto">
+                                <p>Clique aqui para inserir/trocar a imagem</p>
+                            </div>
+                        </div>
+                        <input type="file" id="fotoAnimal" name="fotoAnimal" accept="image/*">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="form-actions">
+                <button type="submit" class="btn-cadastrar">Cadastrar</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Script para o menu hambúrguer
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', function() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', function(event) {
+            const isClickInsideMenu = navMenu.contains(event.target);
+            const isClickOnToggle = menuToggle.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnToggle && navMenu.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Script para upload de foto
+        const fotoInput = document.getElementById('fotoAnimal');
+        const previewFoto = document.getElementById('previewFoto');
+        const placeholderFoto = document.getElementById('placeholderFoto');
+        const fotoUploadDiv = document.getElementById('fotoUpload');
+
+        fotoUploadDiv.addEventListener('click', function() {
+            fotoInput.click();
+        });
+
+        fotoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewFoto.src = e.target.result;
+                    previewFoto.style.display = 'block';
+                    placeholderFoto.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+</body>
+</html>

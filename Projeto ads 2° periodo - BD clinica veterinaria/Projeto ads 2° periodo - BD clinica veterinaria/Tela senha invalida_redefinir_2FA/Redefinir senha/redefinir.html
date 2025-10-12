@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir Senha - PetSaúde</title>
+    <link rel="stylesheet" href="../../navbar.css">
+    <link rel="stylesheet" href="redefinir.css">
+    </head>
+<body>
+     <header class="header">
+        <div class="logo-section">
+            <img src="logo.png" alt="PetSaúde Logo" class="logo">
+        </div>
+        
+        <!-- Botão do menu hambúrguer -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Parcerias</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Serviços</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Sobre</a>
+                </li>
+                
+                <!-- Auth dentro do menu mobile -->
+                <li class="nav-item mobile-auth">
+                    <a href="#" class="nav-link cadastre-link">Cadastre-se</a>
+                </li>
+                <li class="nav-item mobile-auth">
+                    <a href="#" class="nav-link login-link">Login</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Auth section para desktop -->
+        <div class="auth-section desktop-auth">
+            <a href="#" class="cadastre-se">Cadastre-se</a>
+            <button class="login-btn">Login</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <header class="card-header">
+                <span class="logo">PetSaúde 🐾</span>
+            </header>
+            <main class="card-body">
+                <h1 class="title">Redefinir Senha</h1>
+                <p class="subtitle">Sua senha deve conter no mínimo 8 e no máximo 20 caracteres.</p>
+
+                <form action="#" method="POST" class="form">
+                    <div class="form-group">
+                        <label for="senha-atual">Digite a senha atual</label>
+                        <div class="input-container">
+                            <input type="password" id="senha-atual" name="senha_atual" placeholder="Digite a senha atual" required minlength="8" maxlength="20">
+                            <span class="input-icon"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nova-senha">Nova senha</label>
+                        <div class="input-container">
+                            <input type="password" id="nova-senha" name="nova_senha" placeholder="Digite a nova senha" required minlength="8" maxlength="20">
+                            <span class="input-icon"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirma-senha">Confirme a senha</label>
+                        <div class="input-container">
+                            <input type="password" id="confirma-senha" name="confirma_senha" placeholder="Repita a senha" required minlength="8" maxlength="20">
+                            <span class="input-icon"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-confirmar">Confirmar</button>
+                </form>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

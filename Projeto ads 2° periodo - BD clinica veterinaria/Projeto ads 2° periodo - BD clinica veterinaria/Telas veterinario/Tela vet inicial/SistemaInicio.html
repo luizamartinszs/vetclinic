@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema veterinário</title>
+  <link rel="stylesheet" href="SistemaInicio.css">
+  <link rel="stylesheet" href="../../navbar.css">
+</head>
+<body>
+
+   <header class="header">
+        <div class="logo-section">
+            <img src="logo.png" alt="PetSaúde Logo" class="logo">
+        </div>
+        
+        <!-- Botão do menu hambúrguer -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+         <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#parcerias" class="nav-link">Parcerias</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#servicos" class="nav-link">Serviços</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../Tela inicial/petsaude v2/#sobre" class="nav-link">Sobre</a>
+                </li>
+                
+                 <!-- Auth dentro do menu mobile -->
+        <li class="nav-item mobile-auth">
+          <a href="../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="nav-link cadastre-link">Cadastre-se</a>
+        </li>
+        <li class="nav-item mobile-auth">
+          <a href="../../Telas veterinario/Tela login veterinario/LoginVet.html" class="nav-link login-link">Login</a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- Auth section para desktop -->
+    <div class="auth-section desktop-auth">
+      <a href="../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="cadastre-se">Cadastre-se</a>
+      <a href="../../Telas veterinario/Tela login veterinario/LoginVet.html" class="login-btn">Login</a>
+    </div>
+  </header>
+
+    <!-- Barra escura -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span class="sistema-text">Sistema Clínico | | Clínica PetSaúde</span>
+        </div>
+        <div class="top-bar-right">
+            <button class="top-btn">Suporte</button>
+            <button class="top-btn">Sair</button>
+        </div>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+        <!-- Seção superior com logo amarelo e pesquisa -->
+        <div class="search-section">
+            <div class="logo-amarelo">
+                <img src="certomeiamarelo.png" alt="Certo MEI Amarelo">
+            </div>
+            <div class="search-group">
+                <div class="search-icon">
+                    <img src="lupa.png" alt="Pesquisar">
+                </div>
+                <input type="text" placeholder="Clique aqui para consultar pacientes..." class="search-input">
+            </div>
+        </div>
+
+        <!-- Logo azul -->
+        <div class="logo-azul-container">
+            <img src="certomeiazul.png" alt="Certo MEI Azul" class="logo-azul">
+        </div>
+
+       <!-- Botões de ação no canto inferior esquerdo -->
+<div class="action-buttons">
+    <a href="../Tela marcar consulta/marcar_consulta.html" class="action-btn">
+        <img src="iconcalendario.png" alt="Agendar">
+        <span>Agendar</span>
+    </a>
+
+    <a href="../Consultar pacientes/consulta_pacientes.html" class="action-btn">
+        <img src="iconpata.png" alt="Pacientes">
+        <span>Pacientes</span>
+    </a>
+
+    <a href="../Tela vet cadastro animal/CadastroVet_animal.html" class="action-btn">
+        <img src="icon+.png" alt="Cadastrar">
+        <span>Cadastrar</span>
+    </a>
+</div>
+
+    </main>
+
+    <script>
+        // Script para o menu hambúrguer
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', function() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', function(event) {
+            const isClickInsideMenu = navMenu.contains(event.target);
+            const isClickOnToggle = menuToggle.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnToggle && navMenu.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="cadastro.css">
+    <link rel="stylesheet" href="../../../navbar.css">
+    <title>veterinaria</title>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-section">
+            <img src="../../../logo.png" alt="PetSaúde Logo" class="logo">
+        </div>
+        
+        <!-- Botão do menu hambúrguer -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="../../../Tela inicial/petsaude v2/#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../../Tela inicial/petsaude v2/#parcerias" class="nav-link">Parcerias</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../../Tela inicial/petsaude v2/#servicos" class="nav-link">Serviços</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../../../Tela inicial/petsaude v2/#sobre" class="nav-link">Sobre</a>
+                </li>
+                
+                <!-- Auth dentro do menu mobile -->
+                <li class="nav-item mobile-auth">
+                    <a href="../../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="nav-link cadastre-link">Cadastre-se</a>
+                </li>
+                <li class="nav-item mobile-auth">
+                    <a href="../../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="nav-link login-link">Login</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Auth section para desktop -->
+        <div class="auth-section desktop-auth">
+            <a href="../../../Telas usuario master/Tela login_cadastro master/cadastro.html" class="cadastre-se">Cadastre-se</a>
+            <a href="../../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="login-btn">Login</a>
+        </div>
+    </header>
+
+     <script>
+        // Script para o menu hambúrguer
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', function() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', function(event) {
+            const isClickInsideMenu = navMenu.contains(event.target);
+            const isClickOnToggle = menuToggle.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnToggle && navMenu.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+
+
+<main id="form-container">
+    <div id="form_header">
+        <h1 id="form_title">Criar Conta</h1>
+        
+        <div id="msgError"></div>
+        <div id="msgSuccess"></div>
+
+        <a href="../../../Tela usuario comum login_cadastro/veterinaria/login_cliente/login.html" class="btn-link">
+            <button class="btn-defaul">
+                ENTRAR
+                <i class="fa-solid fa-right-to-bracket"></i>
+            </button>
+        </a>
+    </div>
+
+    <form action="cadastro.php" id="form" method="post">
+        <div id="input_container">
+            <div class="input_box">
+                <label for="name" class="form-label">Nome Completo</label>
+                <div class="input-field">
+                    <input type="text" name="name" id="name" class="form-control" >
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+            <div class="input_box">
+                <label for="birthdate"  class="form-label">Data de Nascimento</label>
+                <div class="input-field">
+                    <input type="date" name="birthdate" id="birthdate" class="form-control" >
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+            <div class="input_box">
+                <label for="name_mom" name= "name_mom" class="form-label">Nome da Mãe</label>
+                <div class="input-field">
+                    <input type="text" name="name_mom" id="name_mom" class="form-control"  >
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+            <div class="input_box">
+                <label for="cpf" class="form-label">CPF</label>
+                <div class="input-field">
+                    <input type="text" name="cpf" id="cpf" class="form-control" placeholder="123.456.789-01" >
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+           <div class="input_box">
+                <label for="email" class="form-label">E-mail</label>
+                <div class="input-field">
+                    <input type="email" name="email" id="email" class="form-control" placeholder="exemplo@gmail.com" >
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+            
+            <div class="input_box">
+                <label for="cel" class="form-label">Telefone Celular</label>
+                <div class="input-field">
+                    <input type="tel" name="cel" id="cel" class="form-control" placeholder="(+55) XX XXXXXXXX" >
+                    <i class="fa-solid fa-mobile-screen"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+    
+            <div class="input_box">
+                <label for="fixo" class="form-label">Telefone fixo</label>
+                <div class="input-field">
+                    <input type="tel" name="fixo" id="fixo" class="form-control" placeholder="(+55) XX XXXXXXXX" >
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+            <div class="input_box">
+                <label for="cep" class="form-label">CEP</label>
+                <div class="input-field">
+                    <input type="text" name="cep" id="cep" class="form-control"  >
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+            <div class="input_box">
+                <label for="cidade" class="form-label">Cidade</label>
+                <div class="input-field">
+                    <input type="tel" name="cidade" id="cidade" class="form-control"  >
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+            <div class="input_box">
+                <label for="bairro" class="form-label">Bairro</label>
+                <div class="input-field">
+                    <input type="text" name="bairro" id="bairro" class="form-control"  >
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+            <div class="input_box">
+                <label for="rua" class="form-label">Rua</label>
+                <div class="input-field">
+                    <input type="text" name="rua" id="rua" class="form-control"  >
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+    
+            <div class="input_box">
+                <label for="login" class="form-label">Login</label>
+                <div class="input-field">
+                    <input type="text" name="login" id="login" class="form-control"  >
+                    <i class="fa-solid fa-circle-user"></i>
+                </div>
+                <span class="erro"></span> 
+            </div>
+
+            
+            
+<div class="input_box" id="senha_box">
+    <label for="senha" class="form-label">Senha</label>
+    <div class="input-field">
+        <input type="password" name="password" class="form-control senha-input" id="senha" />
+        <i class="fa fa-eye-slash toggle-password"></i> <!-- <- classe adicionada -->
+    </div>
+    <span class="erro"></span>
+</div>
+
+<div class="input_box" id="confirmar_senha_box">
+    <label for="confirmarSenha" class="form-label">Confirmar Senha</label>
+    <div class="input-field">
+        <input type="password" class="form-control senha-input" id="confirmarSenha" />
+        <i class="fa fa-eye-slash toggle-password"></i> <!-- <- classe adicionada -->
+    </div>
+    <span class="erro"></span>
+</div>
+
+
+
+
+
+             <div class="input_box">
+    <label for="funcao" class="form-label">Função</label>
+    <div class="input-field">
+        <select  name="funcao" id="funcao" class="form-control">
+            <option value="" disabled selected>Selecione uma função</option>
+            <option value="Cliente">Cliente</option>
+            <option value="Veterinario">Veterinário</option>
+            <option value="funcionario">Funcionário</option>
+        </select>
+        <i class="fa-solid fa-circle-user"></i>
+    </div>
+    <span class="erro" id="erroFuncao" ></span> 
+             </div>
+
+             <div class="input_box">
+             <div class="radio-container">
+                     <label class="form-label">Gênero</label>
+                         <div id="gender_inputs">
+                         <div class="radio-box">
+                             <input type="radio" name="gender" id="female" class="form-control" value="female">
+                             <label for="female" class="form-label">Feminino</label>
+                         </div>
+                             <div class="radio-box">
+                             <input type="radio" name="gender" id="male" class="form-control" value="male">
+                             <label for="male" class="form-label">Masculino</label>
+                         </div>
+                             <div class="radio-box">
+                             <input type="radio" name="gender" id="other" class="form-control" value="other">
+                         <label for="other" class="form-label">Outro</label>
+                     </div>
+                 </div>
+                 <span class="erro"></span> 
+             </div>
+        </div>
+    
+   
+    <div class="buttons">
+            <button onclick="cadastrar()" name="cadastrar" type="submit" class="btn-defaul">
+                <i class="fa-solid fa-check"></i> Criar Conta
+            </button>
+            <button type="reset" class="btn-defaul">
+                Limpar
+            </button>
+        </div>
+    </form>
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.js"></script>
+<script src="./cadastro.js"></script>
+
+
+
+</body>
+</html>

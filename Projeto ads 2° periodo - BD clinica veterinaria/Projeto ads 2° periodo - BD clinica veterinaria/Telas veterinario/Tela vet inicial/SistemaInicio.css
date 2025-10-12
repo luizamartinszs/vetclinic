@@ -1,0 +1,583 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFFAF6;
+    margin-top: 92px; /* 60px do header + 32px da top-bar */
+}
+
+/* Barra escura superior - FIXADA */
+.top-bar {
+    background-color: #1D1D1D;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    font-size: 12px;
+    height: 32px;
+    position: fixed;
+    top: 60px; /* Fica logo abaixo do header */
+    left: 0;
+    width: 100%;
+    z-index: 999; /* Menor que o header (1000) mas acima do conteúdo */
+}
+
+.sistema-text {
+    font-size: 12px;
+    color: white;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 6px;
+    transition: opacity 0.3s;
+}
+
+.top-btn:hover {
+    opacity: 0.8;
+}
+
+/* Conteúdo principal */
+.main-content {
+    background-color: #FFFAF6;
+    min-height: calc(100vh - 92px);
+    position: relative;
+    padding: 0;
+}
+
+/* Seção de pesquisa - Base (Desktop padrão 1366px-1600px) */
+.search-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 50px;
+}
+
+.logo-amarelo {
+    flex: 0 0 auto;
+}
+
+.logo-amarelo img {
+    height: 95px;
+    width: auto;
+    display: block;
+}
+
+.search-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 0 0 auto;
+}
+
+.search-icon {
+    flex: 0 0 auto;
+}
+
+.search-icon img {
+    width: 90px;
+    height: 78px;
+    cursor: pointer;
+}
+
+.search-input {
+    width: 550px;
+    height: 62px;
+    border: 2px solid #ccc;
+    border-radius: 9px;
+    padding: 0 22px;
+    font-size: 15px;
+    color: #666;
+    background-color: white;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-input:focus {
+    border-color: #066B13;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+/* Logo azul - AJUSTADO PARA RESPONSIVIDADE */
+.logo-azul-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 50px;
+    margin: 0;
+}
+
+.logo-azul {
+    height: 160px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Botões de ação */
+.action-buttons {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    gap: 18px;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    background-color: #ff9500;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 10px;
+}
+
+.action-btn:hover {
+    background-color: #e6850f;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.action-btn img {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 6px;
+}
+
+.action-btn span {
+    font-size: 11px;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* ========== RESPONSIVIDADE ========== */
+
+/* Telas extra grandes (1920px+) */
+@media (min-width: 1920px) {
+    .search-section {
+        padding: 45px 80px;
+    }
+    
+    .logo-amarelo img {
+        height: 120px;
+    }
+    
+    .search-input {
+        width: 700px;
+        height: 75px;
+        font-size: 17px;
+        padding: 0 28px;
+    }
+    
+    .search-icon img {
+        width: 115px;
+        height: 100px;
+    }
+    
+    .logo-azul-container {
+        padding: 65px 60px;
+    }
+    
+    .logo-azul {
+        height: 200px;
+    }
+    
+    .action-buttons {
+        bottom: 40px;
+        left: 40px;
+        gap: 24px;
+    }
+    
+    .action-btn {
+        width: 105px;
+        height: 105px;
+    }
+    
+    .action-btn img {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .action-btn span {
+        font-size: 13px;
+    }
+}
+
+/* Desktop grande (1601px - 1919px) */
+@media (max-width: 1919px) and (min-width: 1601px) {
+    .search-section {
+        padding: 40px 70px;
+    }
+    
+    .logo-amarelo img {
+        height: 105px;
+    }
+    
+    .search-input {
+        width: 620px;
+        height: 68px;
+        font-size: 16px;
+    }
+    
+    .search-icon img {
+        width: 100px;
+        height: 88px;
+    }
+    
+    .logo-azul-container {
+        padding: 58px 55px;
+    }
+    
+    .logo-azul {
+        height: 180px;
+    }
+    
+    .action-btn {
+        width: 95px;
+        height: 95px;
+    }
+    
+    .action-btn img {
+        width: 43px;
+        height: 43px;
+    }
+    
+    .action-btn span {
+        font-size: 12px;
+    }
+}
+
+/* Desktop pequeno / Notebook (1024px - 1366px) */
+@media (max-width: 1366px) and (min-width: 1024px) {
+    .search-section {
+        padding: 30px 40px;
+    }
+    
+    .logo-amarelo img {
+        height: 80px;
+    }
+    
+    .search-input {
+        width: 480px;
+        height: 56px;
+        font-size: 14px;
+    }
+    
+    .search-icon img {
+        width: 75px;
+        height: 66px;
+    }
+    
+    .logo-azul-container {
+        padding: 45px 45px;
+    }
+    
+    .logo-azul {
+        height: 140px;
+    }
+    
+    .action-buttons {
+        bottom: 25px;
+        left: 25px;
+        gap: 15px;
+    }
+    
+    .action-btn {
+        width: 75px;
+        height: 75px;
+    }
+    
+    .action-btn img {
+        width: 34px;
+        height: 34px;
+    }
+    
+    .action-btn span {
+        font-size: 10px;
+    }
+}
+
+/* Tablets em paisagem (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    .top-bar {
+        padding: 6px 15px;
+        font-size: 11px;
+    }
+    
+    .search-section {
+        flex-direction: column;
+        gap: 25px;
+        padding: 30px 25px;
+        align-items: center;
+    }
+    
+    .logo-amarelo img {
+        height: 70px;
+    }
+    
+    .search-group {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .search-input {
+        width: 100%;
+        max-width: 450px;
+        height: 50px;
+        font-size: 14px;
+    }
+    
+    .search-icon img {
+        width: 65px;
+        height: 56px;
+    }
+    
+    .logo-azul-container {
+        padding: 40px 30px;
+    }
+    
+    .logo-azul {
+        height: 120px;
+    }
+    
+    .action-buttons {
+        position: static;
+        justify-content: center;
+        margin-top: 35px;
+        padding: 20px;
+        gap: 18px;
+    }
+    
+    .action-btn {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .action-btn img {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .action-btn span {
+        font-size: 10.5px;
+    }
+}
+
+/* Tablets em retrato e celulares grandes (481px - 767px) */
+@media (max-width: 767px) and (min-width: 481px) {
+    .top-bar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 8px 10px;
+        gap: 8px;
+        justify-content: center;
+    }
+    
+    body {
+        margin-top: 100px; /* Ajuste para mobile caso a barra fique maior */
+    }
+    
+    .sistema-text {
+        font-size: 11px;
+    }
+    
+    .search-section {
+        padding: 20px 15px;
+        gap: 20px;
+        flex-direction: column;
+    }
+    
+    .logo-amarelo img {
+        height: 60px;
+    }
+    
+    .search-input {
+        max-width: 380px;
+        height: 46px;
+        font-size: 13px;
+        padding: 0 15px;
+    }
+    
+    .search-icon img {
+        width: 55px;
+        height: 48px;
+    }
+    
+    .logo-azul-container {
+        padding: 35px 25px;
+    }
+    
+    .logo-azul {
+        height: 110px;
+    }
+    
+    .action-buttons {
+        position: static;
+        justify-content: center;
+        margin-top: 30px;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .action-btn {
+        width: 72px;
+        height: 72px;
+    }
+    
+    .action-btn img {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .action-btn span {
+        font-size: 9.5px;
+    }
+}
+
+/* Celulares em retrato (361px - 480px) */
+@media (max-width: 480px) and (min-width: 361px) {
+    .top-bar {
+        font-size: 10px;
+        padding: 6px 8px;
+        flex-wrap: wrap;
+    }
+    
+    body {
+        margin-top: 100px;
+    }
+    
+    .top-bar-right {
+        gap: 10px;
+    }
+    
+    .search-section {
+        padding: 18px 12px;
+        flex-direction: column;
+        gap: 18px;
+    }
+    
+    .logo-amarelo img {
+        height: 55px;
+    }
+    
+    .search-input {
+        max-width: 320px;
+        height: 44px;
+        font-size: 12px;
+        padding: 0 12px;
+    }
+    
+    .search-icon img {
+        width: 50px;
+        height: 44px;
+    }
+    
+    .logo-azul-container {
+        padding: 30px 20px;
+    }
+    
+    .logo-azul {
+        height: 100px;
+    }
+    
+    .action-buttons {
+        gap: 12px;
+        padding: 12px;
+        position: static;
+        justify-content: center;
+        margin-top: 25px;
+    }
+    
+    .action-btn {
+        width: 68px;
+        height: 68px;
+        padding: 8px;
+    }
+    
+    .action-btn img {
+        width: 30px;
+        height: 30px;
+        margin-bottom: 4px;
+    }
+    
+    .action-btn span {
+        font-size: 9px;
+    }
+}
+
+/* Celulares muito pequenos (até 360px) */
+@media (max-width: 360px) {
+    body {
+        margin-top: 100px;
+    }
+    
+    .search-section {
+        padding: 15px 10px;
+    }
+    
+    .logo-amarelo img {
+        height: 50px;
+    }
+    
+    .search-input {
+        max-width: 280px;
+        height: 42px;
+        font-size: 11px;
+    }
+    
+    .search-icon img {
+        width: 45px;
+        height: 40px;
+    }
+    
+    .logo-azul-container {
+        padding: 25px 15px;
+    }
+    
+    .logo-azul {
+        height: 90px;
+    }
+    
+    .action-btn {
+        width: 62px;
+        height: 62px;
+    }
+    
+    .action-btn img {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .action-btn span {
+        font-size: 8.5px;
+    }
+}
+
+.action-btn {
+    text-decoration: none;
+}

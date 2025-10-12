@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* ========== ESTILOS DO HEADER/MENU ========== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 60px;
+    position: relative;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    z-index: 1002;
+}
+
+.logo {
+    height: 45px;
+    object-fit: contain;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: stretch;
+    list-style: none;
+    gap: 0;
+    height: 60px;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.nav-link {
+    text-decoration: none;
+    padding: 0 20px;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    height: 60px;
+    border-radius: 0;
+}
+
+.nav-link:hover {
+    background-color: #066B13;
+    color: white;
+}
+
+/* Esconder itens mobile no desktop */
+.mobile-auth {
+    display: none;
+}
+
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cadastre-se {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.cadastre-se:hover {
+    color: #066B13;
+}
+
+.login-btn {
+    background-color: #066B13;
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #055010;
+}
+
+/* Menu Hambúrguer */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1002;
+    margin-left: auto;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 3px;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* ========== RESPONSIVIDADE DO MENU ========== */
+
+/* Tablets e Mobile - Menu Hambúrguer (até 1023px) */
+@media (max-width: 1023px) {
+    /* Ativar menu hambúrguer */
+    .menu-toggle {
+        display: flex;
+    }
+    
+    /* Esconder auth desktop */
+    .desktop-auth {
+        display: none;
+    }
+    
+    /* Mostrar auth mobile dentro do menu */
+    .mobile-auth {
+        display: flex;
+    }
+    
+    /* Menu lateral */
+    .nav-menu {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 300px;
+        height: calc(100vh - 60px);
+        background-color: white;
+        flex-direction: column;
+        padding: 0;
+        box-shadow: 2px 0 15px rgba(0,0,0,0.15);
+        transition: left 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-item {
+        width: 100%;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .nav-link {
+        width: 100%;
+        height: auto;
+        padding: 16px 25px;
+        justify-content: flex-start;
+        font-size: 15px;
+    }
+    
+    /* Estilos especiais para auth dentro do menu */
+    .mobile-auth {
+        margin-top: 10px;
+        border-bottom: none;
+    }
+    
+    .mobile-auth:first-of-type {
+        margin-top: 20px;
+        border-top: 2px solid #f0f0f0;
+        padding-top: 10px;
+    }
+    
+    .cadastre-link {
+        color: #066B13;
+        font-weight: 600;
+    }
+    
+    .login-link {
+        background-color: #066B13;
+        color: white;
+        margin: 10px 20px 20px 20px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 600;
+    }
+    
+    .login-link:hover {
+        background-color: #055010;
+    }
+    
+    .header {
+        padding: 0 15px;
+        height: 60px;
+    }
+    
+    .logo {
+        height: 40px;
+    }
+}
+
+/* Tablets em retrato e celulares grandes (481px - 767px) */
+@media (max-width: 767px) and (min-width: 481px) {
+    .header {
+        padding: 0 10px;
+    }
+    
+    .logo {
+        height: 38px;
+    }
+    
+    .nav-menu {
+        width: 280px;
+    }
+}
+
+/* Celulares em retrato (361px - 480px) */
+@media (max-width: 480px) and (min-width: 361px) {
+    .header {
+        padding: 0 8px;
+    }
+    
+    .logo {
+        height: 35px;
+    }
+    
+    .nav-menu {
+        width: 260px;
+    }
+}
+
+/* Celulares muito pequenos (até 360px) */
+@media (max-width: 360px) {
+    .header {
+        padding: 0 6px;
+    }
+    
+    .logo {
+        height: 32px;
+    }
+    
+    .nav-menu {
+        width: 240px;
+    }
+    
+    .nav-link {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login-btn {
+  text-decoration: none;
+}
+

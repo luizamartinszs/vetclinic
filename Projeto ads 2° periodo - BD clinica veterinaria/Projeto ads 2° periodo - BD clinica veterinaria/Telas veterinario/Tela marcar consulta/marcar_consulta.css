@@ -1,0 +1,347 @@
+body {
+    margin: 0;
+    padding-top: 92px; /* 60px header + 32px top-bar */
+    background-color: #E5E5DC;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Barra escura superior - FIXA */
+.top-bar {
+    background-color: #1D1D1D;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    font-size: 12px;
+    height: 32px;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 999;
+}
+
+.sistema-text {
+    font-size: 12px;
+    color: white;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 6px;
+    transition: opacity 0.3s;
+}
+
+.top-btn:hover {
+    opacity: 0.8;
+}
+
+/* Container principal */
+.main-container {
+    max-width: 920px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Formulário */
+.form-container {
+    background-color: white;
+    padding: 30px 35px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    border: 1px solid #D0D0C8;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 22px;
+}
+
+.form-row-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+}
+
+.form-group label,
+.form-group-center label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap;
+    min-width: fit-content;
+}
+
+.form-input,
+.form-input-center {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #B8B8B0;
+    border-radius: 3px;
+    background-color: white;
+    font-size: 13px;
+    height: 34px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus,
+.form-input-center:focus {
+    outline: none;
+    border-color: #066B13;
+    box-shadow: 0 0 0 2px rgba(6, 107, 19, 0.1);
+}
+
+select.form-input {
+    cursor: pointer;
+}
+
+/* Tabela */
+.table-container {
+    background-color: white;
+    border-radius: 6px;
+    border: 1px solid #D0D0C8;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.consultas-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.consultas-table thead {
+    background: linear-gradient(to bottom, #F8F8F5, #ECECEA);
+    border-bottom: 2px solid #D0D0C8;
+}
+
+.consultas-table th {
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-right: 1px solid #E0E0D8;
+}
+
+.consultas-table th:last-child {
+    border-right: none;
+}
+
+.consultas-table td {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 13px;
+    color: #333;
+    border-bottom: 1px solid #F0F0EA;
+    border-right: 1px solid #F0F0EA;
+}
+
+.consultas-table td:last-child {
+    border-right: none;
+}
+
+.consultas-table tbody tr {
+    background-color: white;
+    transition: background-color 0.15s;
+}
+
+.consultas-table tbody tr:nth-child(even) {
+    background-color: #FAFAF8;
+}
+
+.consultas-table tbody tr:hover {
+    background-color: #F0F5F0;
+}
+
+.col-icon {
+    width: 45px;
+}
+
+.col-data {
+    width: 140px;
+}
+
+.col-hora {
+    width: 120px;
+}
+
+.col-animal {
+    width: 130px;
+}
+
+.col-nome {
+    width: 150px;
+}
+
+.col-vet {
+    width: 140px;
+}
+
+.delete-btn {
+    background-color: transparent;
+    border: none;
+    color: #666;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border-radius: 3px;
+}
+
+.delete-btn:hover {
+    color: #dc3545;
+    background-color: #FFE8E8;
+}
+
+/* Botão OK */
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0;
+}
+
+.ok-btn {
+    background: linear-gradient(to bottom, #6FC76F, #5FB55F);
+    color: white;
+    border: 1px solid #4FA54F;
+    padding: 10px 30px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.ok-btn:hover {
+    background: linear-gradient(to bottom, #5FB55F, #4FA54F);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+}
+
+.ok-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.checkmark {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    body {
+        padding-top: 92px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-group-center {
+        width: 100%;
+    }
+
+    .main-container {
+        padding: 0 15px;
+        margin: 20px auto;
+    }
+
+    .form-container {
+        padding: 25px 20px;
+    }
+
+    .consultas-table {
+        font-size: 11px;
+    }
+
+    .consultas-table th,
+    .consultas-table td {
+        padding: 9px 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-group,
+    .form-group-center {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .form-group label,
+    .form-group-center label {
+        width: 100%;
+    }
+
+    .form-input,
+    .form-input-center {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .consultas-table th,
+    .consultas-table td {
+        font-size: 10px;
+        padding: 7px 5px;
+    }
+
+    .button-container {
+        justify-content: center;
+    }
+
+    .top-bar {
+        padding: 8px 10px;
+    }
+
+    .sistema-text {
+        font-size: 11px;
+    }
+
+    .top-btn {
+        font-size: 11px;
+        padding: 2px 4px;
+    }
+}

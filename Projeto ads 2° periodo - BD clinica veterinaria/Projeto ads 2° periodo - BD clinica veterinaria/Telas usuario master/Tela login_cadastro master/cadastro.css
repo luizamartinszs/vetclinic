@@ -1,0 +1,127 @@
+@import url("navbar.css");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.banner {
+  background: url("bannercadastro.png") no-repeat center center/cover;
+  height: 400px;
+  display: flex;
+  align-items: flex-end;
+  padding: 200px 40px;
+  color: white;
+}
+
+.banner-text{
+  margin-bottom: -180px;
+}
+
+.banner-text h2 {
+  font-size: 30px;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.banner-text p {
+  font-size: 20px;
+  margin-top: 5px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.login-box {
+  max-width: 400px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+}
+
+.login-icon img {
+  width: 65px;
+  margin-bottom: 12px;
+}
+
+.login-box h3 {
+  font-size: 22px;
+  margin-bottom: 25px;
+  font-weight: normal;
+}
+
+.login-box span {
+  color: #2db54c;
+  font-weight: bold;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.2s ease;
+}
+
+.btn-green {
+  background: #2db54c;
+  color: white;
+}
+
+.btn-green:hover {
+  background: #24913c;
+}
+
+.btn-gray {
+  background: #ccc;
+  color: #333;
+}
+
+.btn-gray:hover {
+  background: #b3b3b3;
+}
+
+.divider {
+  margin: 25px 0;
+  color: #666;
+  font-size: 14px;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #ddd;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  /* e as outras propriedades que você já tem */
+}
+
+
+

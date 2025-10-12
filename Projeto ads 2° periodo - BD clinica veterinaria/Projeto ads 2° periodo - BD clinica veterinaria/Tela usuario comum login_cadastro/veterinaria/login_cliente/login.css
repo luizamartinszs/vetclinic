@@ -1,0 +1,422 @@
+:root {
+    --green-dark: #055010;
+    --green-light-bg: #f0f8f0;
+    --gray-border: #ccc;
+    --text-color: #333;
+    --error-color: #e74c3c;
+    --white-color: #fff;
+}
+
+/* Global styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--green-light-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: 100px; /* Espaço para o header fixo */
+}
+
+/* Font size buttons */
+.font-buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.font-buttons button {
+    background-color: var(--white-color);
+    border: 1px solid var(--gray-border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Dark/White mode switch and home button */
+.trilho {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 50px;
+    height: 25px;
+    background-color: var(--gray-border);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.trilho .indicador {
+    width: 20px;
+    height: 20px;
+    background-color: var(--white-color);
+    border-radius: 50%;
+    position: absolute;
+    top: 2.5px;
+    left: 2.5px;
+    transition: transform 0.3s ease;
+}
+
+/* Main container and layout */
+.container {
+    display: flex;
+    background-color: var(--white-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1000px;
+    overflow: hidden;
+}
+
+.login-box {
+    padding: 50px;
+    color: var(--white-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Estilo para a imagem dentro da .login-box */
+.login-box .background-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.login-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.login-box > h2,
+.login-box > p,
+.login-box > a {
+    position: relative;
+    z-index: 2;
+}
+
+.login-box h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.login-box p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.btn-signin {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid var(--white-color);
+    color: var(--white-color);
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 200px;
+}
+
+.btn-signin:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.register-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 40px;
+}
+
+/* Estilo para o botão Home dentro do container */
+.btn-home-inside {
+    align-self: flex-end;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--green-dark);
+    font-weight: 500;
+}
+
+.btn-home-inside img {
+    width: 20px;
+    height: 20px;
+}
+
+.register-box .back-arrow {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--green-dark);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.register-box h2 {
+    color: var(--green-dark);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.social-icons span {
+    color: var(--green-dark);
+    font-size: 1rem;
+}
+
+.small-text {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.register-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.register-box input {
+    padding: 12px;
+    border: 1px solid var(--gray-border);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.button-group button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 50%;
+}
+
+.button-group #entrar {
+    background-color: var(--green-dark);
+    color: var(--white-color);
+    border: none;
+}
+
+.button-group .btn-clear {
+    background-color: var(--white-color);
+    color: var(--green-dark);
+    border: 2px solid var(--green-dark);
+}
+
+.forgot-password {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 20px;
+}
+
+.forgot-password a {
+    color: var(--green-dark);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+#msgError {
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.9rem;
+    background-color: #fddddd;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+    display: none;
+}
+
+/* Responsividade */
+/* --- RESPONSIVIDADE --- */
+
+/* Tablets médios (até 1024px) */
+@media (max-width: 1024px) {
+    body {
+        padding-top: 100px;
+    }
+    
+    .container {
+        max-width: 90%;
+    }
+    
+    .login-box h2 {
+        font-size: 2.2rem;
+    }
+    
+    .register-box h2 {
+        font-size: 1.9rem;
+    }
+}
+
+/* Celulares padrão (até 768px) */
+@media (max-width: 768px) {
+    body {
+        padding-top: 100px;
+    }
+    
+    .container {
+        flex-direction: column;
+        max-width: 450px;
+    }
+
+    .login-box {
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .login-box h2 {
+        font-size: 1.8rem;
+    }
+
+    .register-box {
+        padding: 30px 20px;
+        align-items: center;
+    }
+
+    .register-box h2 {
+        font-size: 1.6rem;
+    }
+
+    .register-box form {
+        max-width: 100%;
+    }
+}
+
+/* Celulares pequenos (até 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        padding-top: 100px;
+    }
+
+    .container {
+        max-width: 100%;
+        border-radius: 10px;
+    }
+
+    .login-box {
+        padding: 25px 15px;
+    }
+
+    .login-box h2 {
+        font-size: 1.6rem;
+    }
+
+    .btn-signin {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .register-box {
+        padding: 25px 15px;
+    }
+
+    .register-box h2 {
+        font-size: 1.4rem;
+    }
+
+    .register-box input {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .button-group button {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+}
+
+/* Extra pequeno (até 320px) */
+@media (max-width: 320px) {
+    body {
+        padding: 10px;
+        padding-top: 100px;
+    }
+    
+    .login-box h2 {
+        font-size: 1.2rem;
+    }
+
+    .login-box p {
+        font-size: 0.8rem;
+    }
+
+    .btn-signin {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+
+    .register-box h2 {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .register-box input {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+
+    .button-group button {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+
+    .small-text, .forgot-password {
+        font-size: 0.75rem;
+    }
+}

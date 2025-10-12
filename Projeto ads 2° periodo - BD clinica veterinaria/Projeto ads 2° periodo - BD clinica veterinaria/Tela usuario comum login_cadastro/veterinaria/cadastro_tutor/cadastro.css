@@ -1,0 +1,394 @@
+/* Variáveis para cores */
+:root {
+    --green-dark: #055010;
+    --green-light-bg: #f0f8f0;
+    --gray-border: #ccc;
+    --text-color: #333;
+    --error-color: #e74c3c;
+    --success-color: #2ecc71;
+}
+
+/* Estilos globais e de corpo */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--green-light-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 100px;
+    margin-top: 0px;
+    color: var(--text-color);
+}
+
+/* Container principal do formulário */
+#form-container {
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* Cabeçalho do formulário */
+#form_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+#form_title {
+    color: var(--green-dark);
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+#form_header .btn-link {
+    text-decoration: none;
+}
+
+/* Botão de "ENTRAR" no cabeçalho */
+.btn-defaul {
+    background-color: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-defaul i {
+    font-size: 1.2rem;
+}
+
+.btn-defaul:hover {
+    background-color: #055010;
+}
+
+/* Estilo para as mensagens de erro e sucesso */
+#msgError, #msgSuccess {
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    display: none;
+}
+
+#msgError {
+    background-color: #fddddd;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+#msgSuccess {
+    background-color: #d4edda;
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+/* Container de inputs com layout de grid */
+#input_container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.input_box {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-field .form-control {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid var(--gray-border);
+    border-radius: 4px;
+    font-size: 1rem;
+    color: var(--text-color);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.input-field i {
+    position: absolute;
+    left: 12px;
+    color: #999;
+}
+
+/* Estilo para o ícone de mostrar/esconder senha */
+.input-field .fa-eye-slash {
+    left: auto;
+    right: 12px;
+    cursor: pointer;
+}
+
+/* Estilo do input de data */
+.input-field input[type="date"] {
+    padding-left: 12px;
+}
+
+/* Estilo para a mensagem de erro abaixo do campo */
+.input_box .erro {
+    color: var(--error-color);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Estilo para os botões de gênero (rádio) */
+.radio-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.radio-container #gender_inputs {
+    display: flex;
+    flex-direction: row; /* ALTERADO para colocar as bolinhas uma ao lado da outra */
+    gap: 20px; /* Alterado para espaçamento horizontal */
+    margin-top: 8px;
+}
+
+.radio-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.radio-box input[type="radio"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--green-dark);
+    border-radius: 50%;
+    cursor: pointer;
+    outline: none;
+}
+
+.radio-box input[type="radio"]:checked {
+    background-color: var(--green-dark);
+}
+
+.radio-box .form-label {
+    margin: 0;
+    font-weight: normal;
+}
+
+/* Botões de submissão e limpeza */
+.buttons {
+display: flex;
+ justify-content: flex-start; /* ALTERADO: Alinha os botões à esquerda */
+ gap: 16px;
+}
+
+.buttons .btn-defaul {
+    background-color: var(--green-dark);
+    color: white;
+    border: none;
+}
+
+.buttons .btn-defaul:last-child {
+    background-color: white;
+    color: var(--green-dark);
+    border: 2px solid var(--green-dark);
+}
+
+.buttons .btn-defaul:last-child:hover {
+    background-color: var(--green-light-bg);
+}
+
+/* Estilos para os botões de aumento/diminuição de fonte */
+.font-buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.font-buttons button {
+    background-color: white;
+    border: 1px solid var(--gray-border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.erro {
+    color: red;
+    font-size: 0.8rem;
+    display: none;
+}
+
+/* Adicione esta classe ao seu CSS */
+.password-icon-slash::after {
+    content: "\f070"; /* Código do ícone de barra */
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    color: #fff; /* mesma cor de fundo para "esconder" a barra */
+}
+
+/* --- RESPONSIVIDADE --- */
+
+      @media (min-width: 1200px) {
+    #form-container {
+        max-width: 1100px; /* Mais largo para monitores grandes */
+        padding: 50px;
+    }
+    #input_container {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas fixas */
+        gap: 25px;
+    }
+    #body {
+        margin-top: 100px;
+    }
+}
+
+/* Tablet (até 1024px) */
+@media (max-width: 1024px) {
+    #form-container {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+    #input_container {
+        grid-template-columns: 1fr 1fr; /* 2 colunas */
+        gap: 20px;
+    }
+    #form_title {
+        font-size: 1.8rem;
+    }
+
+    #body {
+        margin-top: 100px;
+    }
+}
+
+/* Mobile padrão (até 767px) */
+@media (max-width: 767px) {
+    body {
+        padding: 10px;
+        margin-top: 100px;
+    }
+    #form-container {
+        padding: 20px 15px;
+        width: 100%;
+    }
+    #form_header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    #form_title {
+        font-size: 1.6rem;
+    }
+    #input_container {
+        grid-template-columns: 1fr; /* Apenas 1 coluna */
+        gap: 15px;
+    }
+    .buttons {
+        justify-content: center;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .btn-defaul {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+    .font-buttons {
+        top: 10px;
+        right: 10px;
+        gap: 6px;
+    }
+
+}
+
+/* Extra pequeno (até 320px → cobre telas de 220px também) */
+@media (max-width: 320px) {
+    #form-container {
+        padding: 8px;
+        width: 100%;
+    }
+
+    #form_title {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .input-field {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .input-field i {
+        font-size: 0.8rem;
+        left: 6px; /* ícone mais próximo da borda */
+    }
+
+    .input-field .form-control {
+        font-size: 0.8rem;
+        padding: 8px 6px 8px 26px; /* menos espaço pro ícone */
+        width: 100%; /* ocupa sempre toda a largura */
+    }
+
+    .input-field input[type="date"] {
+        padding-left: 6px;
+    }
+
+    .btn-defaul {
+        font-size: 0.8rem;
+        padding: 6px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .font-buttons {
+        top: 5px;
+        right: 5px;
+        gap: 4px;
+    }
+
+    #body {
+        margin-top: 100px;
+    }
+}

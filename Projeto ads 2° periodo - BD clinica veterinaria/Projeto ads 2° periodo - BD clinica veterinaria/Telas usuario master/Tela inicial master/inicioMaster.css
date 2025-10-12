@@ -1,0 +1,610 @@
+/* ========== ESTILOS GERAIS ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #FFFAF6;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== BARRA SUPERIOR ESCURA ========== */
+.top-bar {
+    background-color: #1D1D1D;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    font-size: 12px;
+    height: 32px;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    flex-shrink: 0;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+}
+
+.sistema-text {
+    font-size: 12px;
+    color: white;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 6px;
+    transition: opacity 0.3s;
+}
+
+.top-btn:hover {
+    opacity: 0.8;
+}
+
+/* ========== CONTEÚDO PRINCIPAL ========== */
+.main-content {
+    margin-top: 92px;
+    height: calc(100vh - 92px);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 30px;
+    gap: 40px;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ========== SEÇÃO DE PESQUISA ========== */
+.search-section {
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 16px 20px;
+    padding-right: 50px;
+    border: 2px solid #999;
+    border-radius: 30px;
+    font-size: 16px;
+    color: #666;
+    background-color: #fff;
+    transition: border-color 0.3s;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #FFA500;
+}
+
+.search-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+/* ========== CONTAINER DO CONTEÚDO ========== */
+.content-container {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 30px;
+}
+
+/* ========== SEÇÃO DE CARDS ========== */
+.cards-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-row {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    width: 120px;
+    height: 120px;
+    background-color: #FFA500;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+}
+
+.card:hover {
+    background-color: #FF9500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+}
+
+.card-icon {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 8px;
+}
+
+.card-text {
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* ========== SEÇÃO LOGO ========== */
+.logo-section-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.sistema-logo {
+    max-width: 100%;
+    height: auto;
+    max-height: 160px;
+    object-fit: contain;
+}
+
+/* ========== RESPONSIVIDADE - DESKTOP GRANDE ========== */
+@media (min-width: 1600px) {
+    .content-container {
+        bottom: 40px;
+        padding: 0 40px;
+    }
+
+    .card {
+        width: 140px;
+        height: 140px;
+    }
+
+    .card-row {
+        gap: 25px;
+    }
+
+    .cards-section {
+        gap: 25px;
+    }
+
+    .card-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .card-text {
+        font-size: 13px;
+    }
+
+    .search-container {
+        max-width: 800px;
+    }
+
+    .sistema-logo {
+        max-height: 250px;
+    }
+}
+
+/* ========== RESPONSIVIDADE - DESKTOP MÉDIO ========== */
+@media (min-width: 1200px) and (max-width: 1599px) {
+    .content-container {
+        bottom: 35px;
+        padding: 0 35px;
+    }
+
+    .card {
+        width: 130px;
+        height: 130px;
+    }
+
+    .card-row {
+        gap: 22px;
+    }
+
+    .cards-section {
+        gap: 22px;
+    }
+
+    .card-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .card-text {
+        font-size: 12px;
+    }
+
+    .search-container {
+        max-width: 750px;
+    }
+
+    .sistema-logo {
+        max-height: 230px;
+    }
+}
+
+/* ========== RESPONSIVIDADE - TABLET GRANDE / LAPTOP PEQUENO ========== */
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .content-container {
+        bottom: 30px;
+        padding: 0 30px;
+    }
+
+    .card {
+        width: 120px;
+        height: 120px;
+    }
+
+    .card-row {
+        gap: 18px;
+    }
+
+    .cards-section {
+        gap: 18px;
+    }
+
+    .card-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .card-text {
+        font-size: 12px;
+    }
+
+    .search-container {
+        max-width: 650px;
+    }
+
+    .search-input {
+        padding: 15px 18px;
+        padding-right: 45px;
+        font-size: 15px;
+    }
+
+    .search-icon {
+        width: 28px;
+        height: 28px;
+        right: 14px;
+    }
+
+    .sistema-logo {
+        max-height: 200px;
+    }
+}
+
+/* ========== RESPONSIVIDADE - TABLET ========== */
+@media (max-width: 1023px) {
+    .main-content {
+        padding: 30px 20px;
+        gap: 30px;
+    }
+
+    .search-section {
+        width: 100%;
+    }
+
+    .search-container {
+        max-width: 100%;
+    }
+
+    .search-input {
+        padding: 14px 16px;
+        padding-right: 42px;
+        font-size: 14px;
+    }
+
+    .search-icon {
+        width: 26px;
+        height: 26px;
+        right: 12px;
+    }
+
+    .content-container {
+        bottom: 25px;
+        padding: 0 20px;
+    }
+
+    .card {
+        width: 110px;
+        height: 110px;
+    }
+
+    .card-row {
+        gap: 16px;
+    }
+
+    .cards-section {
+        gap: 16px;
+    }
+
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 6px;
+    }
+
+    .card-text {
+        font-size: 11px;
+    }
+
+    .sistema-logo {
+        max-height: 160px;
+    }
+}
+
+/* ========== RESPONSIVIDADE - TABLET GRANDE ========== */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .card {
+        width: 115px;
+        height: 115px;
+    }
+
+    .card-row {
+        gap: 18px;
+    }
+
+    .cards-section {
+        gap: 18px;
+    }
+
+    .card-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .card-text {
+        font-size: 12px;
+    }
+
+    .search-container {
+        max-width: 600px;
+    }
+
+    .search-input {
+        padding: 15px 18px;
+        padding-right: 45px;
+        font-size: 15px;
+    }
+
+    .search-icon {
+        width: 28px;
+        height: 28px;
+        right: 14px;
+    }
+
+    .sistema-logo {
+        max-height: 200px;
+    }
+}
+
+/* ========== RESPONSIVIDADE - TABLET PEQUENO / MOBILE GRANDE ========== */
+@media (max-width: 767px) {
+    .main-content {
+        padding: 25px 15px;
+        gap: 25px;
+    }
+
+    .search-section {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .search-container {
+        max-width: 95%;
+        width: 100%;
+    }
+
+    .search-input {
+        padding: 13px 14px;
+        padding-right: 40px;
+        font-size: 13px;
+    }
+
+    .search-icon {
+        width: 24px;
+        height: 24px;
+        right: 11px;
+    }
+
+    .content-container {
+        position: static;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        padding: 0;
+        margin-top: auto;
+    }
+
+    .cards-section {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+    }
+
+    .card-row {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+    }
+
+    .card {
+        width: 100px;
+        height: 100px;
+    }
+
+    .card-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 5px;
+    }
+
+    .card-text {
+        font-size: 10px;
+    }
+
+    .logo-section-bottom {
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .sistema-logo {
+        max-height: 150px;
+        width: 100%;
+    }
+}
+
+/* ========== RESPONSIVIDADE - MOBILE ========== */
+@media (max-width: 480px) {
+    .main-content {
+        padding: 20px 15px;
+        gap: 20px;
+    }
+
+    .card {
+        width: 90px;
+        height: 90px;
+    }
+
+    .card-row {
+        gap: 12px;
+    }
+
+    .cards-section {
+        gap: 12px;
+    }
+
+    .card-icon {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 4px;
+    }
+
+    .card-text {
+        font-size: 10px;
+    }
+
+    .search-container {
+        max-width: 98%;
+    }
+
+    .search-input {
+        padding: 12px 12px;
+        padding-right: 38px;
+        font-size: 13px;
+    }
+
+    .search-icon {
+        width: 22px;
+        height: 22px;
+        right: 10px;
+    }
+
+    .sistema-logo {
+        max-height: 130px;
+    }
+
+    .content-container {
+        gap: 20px;
+    }
+}
+
+/* ========== RESPONSIVIDADE - MOBILE MUITO PEQUENO ========== */
+@media (max-width: 360px) {
+    .main-content {
+        padding: 15px 12px;
+        gap: 15px;
+    }
+
+    .card {
+        width: 80px;
+        height: 80px;
+    }
+
+    .card-row {
+        gap: 10px;
+    }
+
+    .cards-section {
+        gap: 10px;
+    }
+
+    .card-icon {
+        width: 28px;
+        height: 28px;
+        margin-bottom: 3px;
+    }
+
+    .card-text {
+        font-size: 9px;
+    }
+
+    .search-input {
+        padding: 10px 10px;
+        padding-right: 35px;
+        font-size: 12px;
+    }
+
+    .search-icon {
+        width: 20px;
+        height: 20px;
+        right: 9px;
+    }
+
+    .sistema-logo {
+        max-height: 110px;
+    }
+}
